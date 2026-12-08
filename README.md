@@ -75,18 +75,12 @@ Use `TryGet` when you want to handle missing keys explicitly without exceptions:
 
 ```csharp
 if (settings.TryGet("Server", "Host", out string host))
-{
     Console.WriteLine($"Host: {host}");
-}
 else
-{
     Console.WriteLine("Host not configured — using default");
-}
 
 if (settings.TryGet("Server", "Port", out uint port))
-{
     StartServer(port);
-}
 ```
 
 ---
@@ -97,7 +91,7 @@ Pass any `IEncryptor` implementation to encrypt the settings file at rest:
 
 ```csharp
 IEncryptor encryptor = new MyAesEncryptor(key, iv);
-var settings = new SettingsFile("config.ini", encryptor);
+SettingsFile settings = new("config.ini", encryptor);
 
 settings.Set("Database", "Password", "s3cr3t");
 settings.Flush();  // Written to disk encrypted

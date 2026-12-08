@@ -52,7 +52,7 @@ Sections are declared with `[SectionName]`. Key-value pairs use `Key: Value` syn
 ## Quick Start
 
 ```csharp
-var settings = new SettingsFile("config.ini");
+SettingsFile settings = new("config.ini");
 
 // Write values
 settings.Set("Server", "Host", "localhost");

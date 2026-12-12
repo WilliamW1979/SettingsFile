@@ -58,14 +58,15 @@ public sealed class SettingsFile : IDisposable
     {
         Value = default!;
         if (!TryGetRaw(Category, Setting, out string raw) || raw.Length == 0) return false;
+        Type type = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
         try
         {
-            Value = typeof(T) == typeof(TimeSpan) ? (T)(object)TimeSpan.Parse(raw, CultureInfo.InvariantCulture) : (T)Convert.ChangeType(raw, typeof(T), CultureInfo.InvariantCulture);
+            Value = (T)(type == typeof(TimeSpan) ? TimeSpan.Parse(raw, CultureInfo.InvariantCulture) : type.IsEnum ? Enum.Parse(type, raw, true) : Convert.ChangeType(raw, type, CultureInfo.InvariantCulture));
             return true;
         }
-        catch (Exception ex) when (ex is FormatException or OverflowException or InvalidCastException)
+        catch (Exception ex) when (ex is FormatException or OverflowException or InvalidCastException or ArgumentException)
         {
-            Log($"Setting [{Category}] {Setting} is not a valid {typeof(T).Name}.", ex);
+            Log($"Setting [{Category}] {Setting} is not a valid {type.Name}.", ex);
             return false;
         }
     }

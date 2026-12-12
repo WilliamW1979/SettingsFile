@@ -7,7 +7,7 @@ A lightweight, production-ready C# library for reading and writing INI-style con
 ## Features
 
 - **INI-style format** with `[Section]` / `Key: Value` structure
-- **Typed `Get<T>`** — retrieve values as `string`, `int`, `uint`, `bool`, or any supported type with a single call
+- **Typed `Get<T>`** — retrieve values as `string`, `int`, `uint`, `bool`, `TimeSpan`, enums, nullable types (`int?`), or any other `IConvertible` type with a single call
 - **Safe `TryGet<T>`** — pattern-match style retrieval that never throws on missing or invalid keys
 - **Default values** — always get a usable value even when a key is absent
 - **Malformed line tolerance** — invalid lines are silently skipped rather than crashing
